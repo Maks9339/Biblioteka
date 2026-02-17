@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека книг — Учёт</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Библиотека книг</h1>
+
+        <div id="stats" class="stats-panel">
+            </div>
+
+        <form id="bookForm" class="form-grid">
+            <input type="hidden" id="editingId">
+            <input type="text" id="title" placeholder="Название книги" required>
+            <input type="text" id="category" placeholder="Жанр" required>
+            <input type="number" id="value" placeholder="Год издания" min="868" max="2026" required>
+            <select id="status">
+                <option value="в наличии">в наличии</option>
+                <option value="выдана">выдана</option>
+                <option value="списана">списана</option>
+            </select>
+            <div class="form-buttons">
+                <button type="submit" id="submitBtn">Сохранить</button>
+                <button type="button" id="resetBtn">Сброс</button>
+            </div>
+        </form>
+
+        <hr>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Поиск по названию...">
+            <select id="filterStatus">
+                <option value="все">Все статусы</option>
+                <option value="в наличии">в наличии</option>
+                <option value="выдана">выдана</option>
+                <option value="списана">списана</option>
+            </select>
+            <select id="sortValue">
+                <option value="asc">Год (возр.)</option>
+                <option value="desc">Год (убыв.)</option>
+            </select>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>Название</th>
+                    <th>Жанр</th>
+                    <th>Год</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody id="bookList"></tbody>
+        </table>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
